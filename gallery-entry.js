@@ -12,7 +12,7 @@ async function openGallery(link) {
   for (const section of [document.querySelector('.mast'), document.querySelector('main'), document.querySelector('body > footer')]) section.inert = true;
   document.getElementById('leave-gallery').focus();
   try {
-    const module = await import('./gallery.js?v=hall-numbering');
+    const module = await import('./gallery.js?v=compact-galleries');
     gallery ||= module.createGallery();
     if (active) gallery.start();
   } catch (failure) {

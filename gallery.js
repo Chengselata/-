@@ -6,11 +6,11 @@ const byId=id=>document.getElementById(id);
 const movement={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
 const layouts=[
   {x:0,z:0,w:11.8,d:10.8,wall:0xdde5d8,floor:0xc9b18c,ambient:2.30},
-  {x:22,z:0,w:15.6,d:14,wall:0xc7d9da,floor:0xb6ac98,ambient:1.92},
-  {x:44,z:0,w:14,d:13,wall:0xc6a38a,floor:0x967966,ambient:1.13},
-  {x:44,z:22,w:16,d:15,wall:0xc7a477,floor:0xa18566,ambient:1.56},
-  {x:22,z:22,w:11.4,d:10.5,wall:0x302a37,floor:0x423b47,ambient:.23},
-  {x:0,z:22,w:17,d:14,wall:0xd9e4e5,floor:0xc9b899,ambient:2.6}
+  {x:17.2,z:0,w:15.6,d:12.6,wall:0xdcebec,floor:0xb6ac98,ambient:2.16},
+  {x:34.4,z:0,w:13.4,d:12.2,wall:0xc6a38a,floor:0x967966,ambient:1.13},
+  {x:34.4,z:17.2,w:15,d:13.8,wall:0xc7a477,floor:0xa18566,ambient:1.56},
+  {x:17.2,z:17.2,w:11.4,d:10.5,wall:0x302a37,floor:0x423b47,ambient:.23},
+  {x:0,z:17.2,w:16.3,d:13,wall:0xd9e4e5,floor:0xc9b899,ambient:2.6}
 ];
 const doors=layouts.map((_,i)=>[(i+5)%6,(i+1)%6]);
 const gap=1.75;
