@@ -350,7 +350,19 @@ export function createGallery() {
       {...east(4.18),width:3.88,height:2.36,y:2}
     ][i];
     wallText(room,intro,hallLabel(rooms[i])+'  '+rooms[i].title,textBlocks(rooms[i].intro));
-    if(i===0)wallText(room,{...west(-.55),width:5.2,height:2.96,y:2.08},'展览导言',textBlocks(preface));
+    if(i===0){
+      wallText(room,{...west(-.55),width:5.2,height:2.96,y:2.08},'展览导言',textBlocks(preface));
+      loader.load('./art/exhibition-poster.webp',texture=>{
+        texture.colorSpace=T.SRGBColorSpace;
+        texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+        const height=2.85;
+        const width=height*texture.image.width/texture.image.height;
+        const poster=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map:texture}));
+        const position=north(3.62);
+        poster.position.set(room.x+position.x,2.06,room.z+position.z);
+        scene.add(poster);
+      });
+    }
     if(i===1)wallText(room,{...north(5.48),width:3.8,height:2.48,y:1.96},poems[5].title,poems[5].items);
     if(i===5){
       wallText(room,{...south(2.38),width:4.3,height:2.48,y:1.96},poems[40].title,poems[40].items);
