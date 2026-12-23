@@ -27,8 +27,11 @@
   margin-top: 9px;
   max-width: 28em;
 }
-.hero-figure { width: min(100%, 445px); margin-inline: auto; }
-.hero-art img { filter: drop-shadow(12px 22px 25px #1018138c); }
+.hero-figure {
+  width: min(100%, clamp(400px, 53svh, 480px));
+  max-width: none;
+  margin-inline: auto;
+}
 
 .room-spotlight {
   display: grid;
@@ -154,7 +157,10 @@ body > footer a:hover { color: #fff7e6; }
   box-shadow: 0 25px 58px #13221a42, inset 0 1px #faffed21;
   backdrop-filter: blur(12px);
 }
-.hero-art img { filter: drop-shadow(4px 11px 17px #10221859); }
+.hero-art img {
+  height: auto;
+  filter: drop-shadow(4px 11px 17px #10221859);
+}
 .hero .cta, .hero .cta.secondary {
   padding: 8px 1px;
   border: 0;
