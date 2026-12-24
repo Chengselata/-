@@ -356,11 +356,11 @@ export function createGallery() {
       loader.load('./art/exhibition-poster.webp',texture=>{
         texture.colorSpace=T.SRGBColorSpace;
         texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-        const height=2.85;
+        const height=3.80;
         const width=height*texture.image.width/texture.image.height;
         const poster=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map:texture}));
         const position=south(-3.30);
-        poster.position.set(room.x+position.x,2.06,room.z+position.z);
+        poster.position.set(room.x+position.x,2.20,room.z+position.z);
         poster.rotation.y=position.angle;
         scene.add(poster);
       });
