@@ -7,10 +7,10 @@ const movement={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',Ke
 const layouts=[
   {x:0,z:0,w:11.8,d:10.8,wall:0xdde5d8,floor:0xc9b18c,ambient:2.30},
   {x:17.2,z:0,w:15.6,d:12.6,wall:0xdcebec,floor:0xb6ac98,ambient:2.16},
-  {x:34.4,z:0,w:13.4,d:12.2,wall:0xc6a38a,floor:0x967966,ambient:1.13},
-  {x:34.4,z:17.2,w:15,d:13.8,wall:0xc7a477,floor:0xa18566,ambient:1.56},
-  {x:17.2,z:17.2,w:11.4,d:10.5,wall:0x302a37,floor:0x423b47,ambient:.23},
-  {x:0,z:17.2,w:16.3,d:13,wall:0xd9e4e5,floor:0xc9b899,ambient:2.6}
+  {x:17.2,z:17.2,w:12.2,d:13.4,wall:0xc6a38a,floor:0x967966,ambient:1.13},
+  {x:0,z:17.2,w:15,d:13.8,wall:0xc7a477,floor:0xa18566,ambient:1.56},
+  {x:-17.2,z:17.2,w:11.4,d:10.5,wall:0x302a37,floor:0x423b47,ambient:.23},
+  {x:-17.2,z:0,w:15.6,d:16.3,wall:0xd9e4e5,floor:0xc9b899,ambient:2.6}
 ];
 const doors=layouts.map((_,i)=>[(i+5)%6,(i+1)%6]);
 const gap=1.75;
@@ -91,7 +91,7 @@ export function createGallery() {
     map.colorSpace=T.SRGBColorSpace;
     return new T.Mesh(new T.PlaneGeometry(2.55,.6375),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}));
   }
-  function addExitCurtain(z) {
+  function addExitCurtain(x,z) {
     const material=new T.MeshStandardMaterial({color:0x687c72,roughness:.99,side:T.DoubleSide});
     for(const side of [-1,1]){
       const folds=new T.PlaneGeometry(.72,3.04,44,30);
@@ -105,10 +105,11 @@ export function createGallery() {
       }
       folds.computeVertexNormals();
       const cloth=new T.Mesh(folds,material);
-      cloth.position.z=z;
+      cloth.position.set(x,0,z);
+      cloth.rotation.y=Math.PI/2;
       scene.add(cloth);
       occluders.push(cloth);
-      obstacles.push({x:side*(gap-.35),z,angle:0,w:.45,d:.12});
+      obstacles.push({x,z:z-side*(gap-.35),angle:Math.PI/2,w:.45,d:.12});
     }
   }
   function wallText(room, placement, title, blocks, work) {
@@ -304,7 +305,7 @@ export function createGallery() {
     for(const off of [-1,1])segment(width,off*(gap+width/2));
     segment(gap*2,0,1.30,3.15);
     addPortalTrim(scene,side,horizontal?room.x:fixed,horizontal?fixed:room.z,gap,layouts.indexOf(room));
-    if(room===layouts[0]&&there===layouts.length-1)addExitCurtain(fixed+.18);
+    if(room===layouts[0]&&there===layouts.length-1)addExitCurtain(fixed-.18,room.z);
     if(!exterior){
       const pin=makePin(horizontal?room.x:fixed-sign*.66,horizontal?fixed-sign*.66:room.z);
       pin.userData.location={hall:there,title:rooms[there].title};
@@ -334,44 +335,45 @@ export function createGallery() {
     const east=(z,width)=>({x:e,z,angle:-Math.PI/2,w:width});
     const placements=[
       [[1,east(-3.48,2.52)],[2,east(3.48,2.52)]],
-      [[3,north(-4.7)],[4,north(-1.35)],[5,north(2.1,2.65)],[6,east(-3.95)],[7,south(-4.8)],[10,south(-1.52)],[9,south(1.85)],[8,south(5.05)]],
-      [[20,east(-.2,2.8)],[14,north(-3.2)],[16,north(2.5)],[17,south(3.85)],[18,south(-3.8)]],
+      [[3,north(-4.7)],[4,north(-1.35)],[5,north(2.1,2.65)],[6,east(-3.95)],[7,south(-4.8)],[10,east(-.55)],[9,east(3.1)],[8,south(5.05)]],
+      [[20,south(.2,2.8)],[14,east(-3.2)],[16,east(2.5)],[17,west(3.85)],[18,west(-3.8)]],
       [],
-      [[36,north(-2.65,1.75)],[35,north(.15,1.85)],[37,south(-1.45,1.9)]],
-      [[38,west(-2.6,2.85)],[39,east(-3.65,2.85)],[40,south(-2.15,3.25)]]
+      [[36,west(-2.65,1.75)],[35,west(.15,1.85)],[37,south(-1.45,1.9)]],
+      [[38,north(2.6,2.85)],[39,south(3.65,2.85)],[40,west(-2.15,3.25)]]
     ][i];
     placements.forEach(([number,position])=>panel(room,position,works.get(number)));
     const intro=[
-      {...south(3.62),width:3.5,height:2.52,y:2},
+      {...north(3.62),width:3.5,height:2.52,y:2},
       {...west(-3.45),width:3.14,height:2.42,y:2},
-      {...west(-3.53),width:3.15,height:2.36,y:2},
-      {...north(-4.4),width:3.43,height:2.5,y:2},
+      {...north(3.53),width:3.15,height:2.36,y:2},
+      {...east(-4.4),width:3.43,height:2.5,y:2},
       {...east(-3.25),width:2.72,height:2.45,y:2},
-      {...east(4.18),width:3.88,height:2.36,y:2}
+      {...south(-4.18),width:3.88,height:2.36,y:2}
     ][i];
     wallText(room,intro,hallLabel(rooms[i])+'  '+rooms[i].title,textBlocks(rooms[i].intro));
     if(i===0){
-      wallText(room,{...west(-.55),width:5.2,height:2.96,y:2.08},'展览导言',textBlocks(preface));
+      wallText(room,{...south(1.48),width:5.2,height:2.96,y:2.08},'展览导言',textBlocks(preface));
       loader.load('./art/exhibition-poster.webp',texture=>{
         texture.colorSpace=T.SRGBColorSpace;
         texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
         const height=2.85;
         const width=height*texture.image.width/texture.image.height;
         const poster=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map:texture}));
-        const position=north(3.62);
+        const position=south(-3.30);
         poster.position.set(room.x+position.x,2.06,room.z+position.z);
+        poster.rotation.y=position.angle;
         scene.add(poster);
       });
     }
     if(i===1)wallText(room,{...north(5.48),width:3.8,height:2.48,y:1.96},poems[5].title,poems[5].items);
     if(i===5){
-      wallText(room,{...south(2.38),width:4.3,height:2.48,y:1.96},poems[40].title,poems[40].items);
-      wallText(room,{...west(3.2),width:4.2,height:2.35,y:2},'展览结语',textBlocks(closing));
+      wallText(room,{...west(2.38),width:4.3,height:2.48,y:1.96},poems[40].title,poems[40].items);
+      wallText(room,{...north(-3.2),width:4.2,height:2.35,y:2},'展览结语',textBlocks(closing));
     }
     const islands=[
       [],[],
-      [[12,-2.75,-1.41,1.55],[11,-2.75,1.41,1.55],[13,1.1,-4.05,.4],[15,3.45,-3.85,-.4],[19,3.65,3.75,-.55]],
-      [[21,-4.25,-.45,.45],[22,-4.3,2.15,.5],[28,-3.95,4.7,.7],[23,4.35,-2.55,-.65],[27,4.45,.05,-.6],[30,4.35,2.65,-.55]],
+      [[12,1.41,-2.75,1.55-Math.PI/2],[11,-1.41,-2.75,1.55-Math.PI/2],[13,4.05,1.1,.4-Math.PI/2],[15,3.85,3.45,-.4-Math.PI/2],[19,-3.75,3.65,-.55-Math.PI/2]],
+      [[21,-4.25,-.45,.45],[22,-4.3,2.15,.5],[28,-3.95,4.7,.7],[23,4.35,-2.55,-.65],[27,4.45,-4.45,-.6],[30,4.35,2.65,-.55]],
       [[31,-2.85,-2.23,.4],[32,-.3,-2.05,.25],[34,2.15,-2.25,-.4],[33,.1,2.78,2.8]],
       []
     ][i];
@@ -436,7 +438,7 @@ export function createGallery() {
     clearWalk();
     const room=layouts[index],previous=layouts[(index+5)%6];
     const side=direction(room,previous);
-    const position=index===0?[-.25,.10,Math.PI/2]:{
+    const position=index===0?[0,-4.15,Math.PI]:{
       north:[0,-room.d/2+1.2,Math.PI],south:[0,room.d/2-1.2,0],
       east:[room.w/2-1.2,0,Math.PI/2],west:[-room.w/2+1.2,0,-Math.PI/2]
     }[side];
