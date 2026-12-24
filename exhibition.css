@@ -63,6 +63,13 @@
 @font-face {
   font-family: Exhibition Song;
   src: url("art/fonts/exhibition-serif.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Exhibition Sans;
+  src: url("art/fonts/exhibition-sans.woff") format("woff");
+  font-weight: 400;
   font-display: swap;
 }
 :root {
@@ -141,10 +148,18 @@ body > footer a:hover { color: #fff7e6; }
 .hero-thesis span, .hero-theme, .hero-credit { color: var(--hero-secondary); }
 .hero-theme { border-color: #d9e0c76b; font-size: 16px; line-height: 1.82; }
 .hero-flight span:first-child { opacity: .068; }
-/* Existing paper grain is part of the exhibition palette. */
+/* The paper surface follows each room's palette. */
 .hero::after, .preface::after, .guide::after, .room::after, .closing::after {
-  opacity: .85;
-  background-size: 178px 178px;
+  opacity: 1;
+  background-image: url("art/paper-fibres.webp"), url("art/paper-grain.webp"), var(--paper-light);
+  background-size: 512px 512px, 224px 224px, 100% 100%;
+  background-repeat: repeat, repeat, no-repeat;
+}
+.preface, .guide, .room {
+  --paper-light: radial-gradient(ellipse at 15% 4%, #fff9e84d, transparent 67%);
+}
+.hero, .room-5, .room-6, .closing {
+  --paper-light: radial-gradient(ellipse at 14% 10%, #fff4d410, transparent 72%);
 }
 .room-3::before, .room-5::before { content: none; }
 .hero-credit { margin-bottom: 27px; }
@@ -322,6 +337,88 @@ body > footer a:hover { color: #fff7e6; }
 .room .caption .caption-teaser {
   margin-top: 7px;
   max-width: 31em;
+}
+
+/* Keep large Song-style headings distinct from the smaller reading text. */
+main {
+  --sans: "Exhibition Sans", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--sans);
+  line-break: strict;
+}
+main :is(h1, h2, h3, .caption strong, .room-link span, .hero-thesis) {
+  font-family: var(--serif);
+  font-weight: 400;
+  text-wrap: balance;
+}
+main :is(.prose p, .lead, .spotlight-line, .caption-teaser, .caption-medium, .caption-original) {
+  text-wrap: pretty;
+}
+main :is(.next-room a, .cta, summary, .spotlight-art span) { text-wrap: balance; }
+.hero h1 {
+  font-size: clamp(36px, 5.55vw, 85px);
+  line-height: 1.16;
+  letter-spacing: .035em;
+}
+.hero .english {
+  max-width: 29ch;
+  font-size: clamp(17px, 1.85vw, 26px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.hero-thesis { font-size: clamp(23px, 2.45vw, 36px); }
+.hero-thesis span { max-width: 27ic; text-wrap: pretty; }
+.hero-theme { max-width: 29ic; }
+.preface .prose, .room-head .prose, .closing .prose {
+  max-width: 34ic;
+  font-family: var(--sans);
+  font-size: clamp(15px, 1.26vw, 18px);
+  line-height: 1.9;
+}
+.preface .prose p { max-width: none; }
+.preface .prose p:first-child::first-letter { font-size: inherit; color: inherit; }
+main .prose p + p { margin-top: .88em; }
+.room-head h2, .closing h2 {
+  font-size: clamp(32px, 4.6vw, 70px);
+  line-height: 1.2;
+  letter-spacing: .035em;
+}
+.room-head .lead {
+  max-width: 22ic;
+  font-size: clamp(17px, 1.8vw, 25px);
+  line-height: 1.55;
+}
+.spotlight-concept { font-size: clamp(28px, 4.7vw, 64px); }
+.room .caption strong {
+  line-height: 1.5;
+  text-decoration: none;
+}
+.room .work:hover .caption strong,
+.room .work:focus-visible .caption strong {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.closing .prose { color: #f2eee3; }
+@media (max-width: 760px) {
+  .room .room-spotlight,
+  .room:nth-child(even) .room-spotlight {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .room .spotlight-copy,
+  .room:nth-child(even) .spotlight-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .room .spotlight-art,
+  .room:nth-child(even) .spotlight-art {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 690px) {
+  .hero h1 { font-size: clamp(35px, 9.75vw, 63px); }
+  .room-head .lead { max-width: 27ic; }
 }
 @media (any-pointer:fine) {
   body, #walkthrough, #gallery-viewport, #gallery-focus {
